@@ -91,6 +91,21 @@ const TECHNOLOGIES = [
   },
 ];
 
+type BackerLogo = {
+  name: string;
+  image: string;
+  alt: string;
+  href?: string;
+};
+
+const BACKED_BY: BackerLogo[] = [
+  {
+    name: 'iTIC Incubator, IIT Hyderabad',
+    image: 'https://res.cloudinary.com/dfr0zghtc/image/upload/v1796127661/itic_wtzy8y.jpg',
+    alt: 'iTIC Incubator, IIT Hyderabad',
+  },
+];
+
 const ERROR_REQUIRED = 'Please fill in your name, email, subject, and message.';
 const ERROR_EMAIL = 'Please enter a valid email address.';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -734,6 +749,68 @@ function Technology() {
   );
 }
 
+/* ----------------------------- BACKED BY ----------------------------- */
+
+function BackedBy() {
+  return (
+    <section
+      id="backed-by"
+      aria-labelledby="backed-by-heading"
+      className="scroll-mt-24 border-t border-black/10 bg-white py-14 sm:py-20"
+    >
+      <div className={SHARED_CONTAINER}>
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+          <h2
+            id="backed-by-heading"
+            className="text-3xl font-extrabold uppercase leading-none text-black sm:text-4xl"
+            style={{ fontFamily: SITE_FONT }}
+          >
+            Backed &amp; <span style={{ color: ARMY }}>Supported By</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <ul
+            aria-label="Backers and supporting organizations"
+            className="flex flex-wrap items-center justify-center gap-6 sm:gap-10"
+          >
+            {BACKED_BY.map((backer) => {
+              const card = (
+                <div className="flex h-28 w-full items-center justify-center rounded-2xl border border-black/10 bg-white px-6 py-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-black/25 hover:shadow-md sm:h-32">
+                  <img
+                    src={backer.image}
+                    alt={backer.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-18 w-auto max-w-full object-contain sm:max-h-20"
+                  />
+                </div>
+              );
+
+              return (
+                <li key={backer.name} className="w-full max-w-68 sm:w-68">
+                  {backer.href ? (
+                    <a
+                      href={backer.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`block rounded-2xl ${FOCUS_RING}`}
+                    >
+                      {card}
+                    </a>
+                  ) : (
+                    card
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ----------------------------- CONTACT ----------------------------- */
 
 type FormState = { name: string; email: string; phone: string; subject: string; message: string };
@@ -1098,6 +1175,7 @@ export default function App() {
         <About />
         <Product onNavigate={handleNavigate} />
         <Technology />
+        <BackedBy />
         <Contact />
       </main>
 
